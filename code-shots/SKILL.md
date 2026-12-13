@@ -83,6 +83,7 @@ custom », « les boutons de fenêtre comme ray.so », « juste le code sur un d
 | les boutons de fenêtre macOS | `window: 'mac'` (fermer, réduire, plein écran, aux couleurs d'Apple) |
 | le code seul, à la ray.so | `layout: 'frame'` (carte centrée sur le fond, 1200 px, sans titre, notes ni pied) |
 | garder la trame des coins | `halftone: true` |
+| une planche en anglais | `locale: 'en'` (l'en-tête dit « lines 22–40 » au lieu de « lignes 22 à 40 ») |
 
 - `tone: 'dark'` passe le titre, le chapô, les notes et le pied en clair. Il est deviné pour
   les fonds prêts à l'emploi ; pour une couleur ou une image, le donner.

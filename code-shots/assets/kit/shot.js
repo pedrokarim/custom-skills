@@ -16,6 +16,7 @@
  *     width: 1600,                        largeur de la planche (1200 pour un format carré)
  *     fontSize: 17,                       taille du code en px (19 par défaut), pour des lignes longues
  *     foot: 'Projet · bot Discord',        texte en pied à gauche (facultatif)
+ *     locale: 'en',                       langue de l'en-tête de la carte (« lines 22–40 ») ; 'fr' par défaut
  *
  *     Options d'habillage, toutes facultatives (par défaut : papier de la DA, pas de fenêtre) :
  *     background: 'sunset',               fond : un préréglage (paper, ink, sunset, ocean, candy,
@@ -135,7 +136,9 @@
       return n;
     })();
     const label = shot.langLabel || LANG_LABELS[shot.lang] || shot.lang;
-    const range = last > first ? `lignes ${first} à ${last}` : `ligne ${first}`;
+    const range = shot.locale === 'en'
+      ? (last > first ? `lines ${first}–${last}` : `line ${first}`)
+      : (last > first ? `lignes ${first} à ${last}` : `ligne ${first}`);
 
     const controls = shot.window
       ? '<span class="controls" aria-hidden="true"><i class="close"></i><i class="minimize"></i><i class="zoom"></i></span>'
