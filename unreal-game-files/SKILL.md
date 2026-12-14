@@ -80,31 +80,10 @@ soit. Des chemins lisibles : FModel ou `repak list` les ouvrent sans clé.
 
 ## 4. La clé AES
 
-Dans cet ordre, en s'arrêtant dès qu'une étape donne la clé ou les données :
-
-1. Une clé déjà publiée. Chercher « <jeu> AES key », « <jeu> FModel », « <jeu> dumper »,
-   les dépôts de clés UE sur GitHub, les wikis de datamining du jeu. La recherche de code GitHub
-   exige d'être connecté : passer par le navigateur de l'utilisateur (MCP `brave`). Un outil
-   communautaire qui demande `--aes-key 0x...` sans la donner signifie que la clé circule
-   ailleurs (Discord, wiki), pas qu'elle est publique.
-2. L'extraction statique, seulement si le code de l'exécutable est en clair. Le vérifier
-   d'abord :
-
-   ```bash
-   python -I scripts/pe-entropy.py "<installation>/.../Binaries/Win64/<jeu>-Shipping.exe"
-   ```
-
-   Section de code autour de 6 : la clé est dans le fichier, AESDumpster ou un outil équivalent
-   la retrouve par motif. Section à 7,9 ou 8,0 (Silver Palace : 152 Mo à 8,00, chiffrés par
-   ACE) : le code n'est déchiffré qu'en mémoire, aucune extraction sur le disque ne marchera.
-   Le dire et passer à l'étape 5. Note : l'extraction statique n'a pas encore été éprouvée
-   dans ce skill ; la compléter la première fois qu'elle sert.
-3. La mémoire du jeu. C'est ainsi que la communauté obtient les clés des jeux protégés
-   (dump du processus, puis `aes-finder` ou UEAESKeyFinder). Sous anti-triche, on ne le fait
-   pas : voir la règle en tête.
-
-Les jeux qui ont un format de `.pak` modifié demandent aussi un outil adapté (Silver Palace :
-une version de repak modifiée pour son format).
+Tout est dans le skill `ue-aes-key` : lire le pied d'un `.pak`, chercher une clé publiée, savoir
+si l'exécutable la laisse extraire, tester une clé candidate. Retenir l'ordre : clé publiée,
+puis extraction depuis l'exécutable s'il n'est pas chiffré (`scripts/pe-entropy.py` le dit),
+sinon l'étape 5. La mémoire du jeu n'est jamais une option sous anti-triche.
 
 ## 5. Les dumps communautaires : la réponse sans la clé
 
