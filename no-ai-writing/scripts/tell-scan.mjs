@@ -141,6 +141,21 @@ const RULES = [
       String.raw`${SENTENCE_START}(?:in conclusion|in summary|to sum up|to summarize|overall|ultimately|all in all|at the end of the day|so,? to answer your question)${END}`,
     ],
   },
+  {
+    id: 'moral', group: 'staging', lang: 'fr',
+    label: 'Morale tirée d’un exemple (« C’est ça, la force de… »)',
+    fix: 'Couper la phrase : l’exemple se suffit. Ne pas écrire une autre morale à la place.',
+    patterns: [
+      words(String.raw`c${APOS}est (?:ça|cela|là),? (?:toute )?(?:la (?:force|magie|beauté|puissance)|le pouvoir|tout l${APOS}intérêt|l${APOS}essence) d(?:e|u|es|${APOS})`),
+      words('voilà (?:la force|le pouvoir|ce que change|ce que permet|à quoi sert)'),
+    ],
+  },
+  {
+    id: 'moral', group: 'staging', lang: 'en',
+    label: 'Moral drawn from an example ("That’s the power of…")',
+    fix: 'Cut the sentence: the example stands alone. Do not write another moral in its place.',
+    patterns: [words(String.raw`that${APOS}s (?:the|what) (?:power|beauty|magic) of`, String.raw`that${APOS}s what [^.!?\n]{1,30} is all about`)],
+  },
 
   // ── Rythme ───────────────────────────────────────────────────────────────────────────────
   {
@@ -321,13 +336,18 @@ const RULES = [
     patterns: [
       words('imagine[zs]? (?:un monde|que|un instant)', 'imaginez[- ]vous', 'imagine[- ]toi', String.raw`(?:pense|pensez|voyez|vois)[- ](?:le|la|y|ça|cela) comme`, String.raw`c${APOS}est (?:un peu )?comme (?:un|une|si|avoir)`),
       words(String.raw`(?:c${APOS}est|devenir) l${APOS}(?:Uber|Excel|Netflix|Airbnb|iPhone|Tinder|Spotify|Amazon|Google) d(?:e|u|es)`),
+      // La scène inventée pour faire sentir un chiffre.
+      words(String.raw`(?:vous le sentez|on le sent|tu le sens|ça se sent|vous le remarquez|on le remarque) (?:un|le|les) (?:lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche)`, String.raw`le genre de (?:gain|changement|détail|amélioration|progrès) qu${APOS}on (?:sent|remarque|voit|ressent)`),
     ],
   },
   {
     id: 'figurative', group: 'inflation', lang: 'en',
     label: 'Forced figure ("imagine…", "think of it as…", "the Uber of…")',
     fix: 'Explain the thing itself.',
-    patterns: [words('think of it (?:as|like)', 'imagine a world', 'imagine if', String.raw`it${APOS}s like an?`, 'the (?:Uber|Excel|Netflix|Airbnb|iPhone|Tinder|Spotify) of')],
+    patterns: [
+      words('think of it (?:as|like)', 'imagine a world', 'imagine if', String.raw`it${APOS}s like an?`, 'the (?:Uber|Excel|Netflix|Airbnb|iPhone|Tinder|Spotify) of'),
+      words('you (?:feel|notice) it (?:on )?(?:an? |every )?(?:monday|tuesday|wednesday|thursday|friday|saturday|sunday)', String.raw`(?:that${APOS}s )?the kind of (?:improvement|change|win|detail) (?:that|you)`),
+    ],
   },
   {
     id: 'concept-label', group: 'inflation', lang: 'fr',
@@ -419,6 +439,18 @@ const RULES = [
     label: 'Vague association ("associated with")',
     fix: 'State the relation: led, taught at, founded.',
     patterns: [words('(?:was|is|became|remains) (?:closely |widely |particularly )?associated with', 'in connection with', 'connected (?:with|to) the')],
+  },
+  {
+    id: 'hidden-actor', group: 'authority', lang: 'fr',
+    label: 'Passif qui cache le responsable (« une erreur a été commise »)',
+    fix: 'Dire qui a fait quoi : « nous vous avons débité deux fois ». Le passif se garde quand l’acteur est inconnu ou sans intérêt.',
+    patterns: [words('une (?:erreur|faute|confusion) a été (?:commise|faite)', '(?:des|les|plusieurs) (?:erreurs|fautes) ont été (?:commises|faites)', 'il a été (?:décidé|convenu|jugé (?:bon|préférable))')],
+  },
+  {
+    id: 'hidden-actor', group: 'authority', lang: 'en',
+    label: 'Passive that hides who is responsible ("mistakes were made")',
+    fix: 'Say who did what. Keep the passive when the actor is unknown or irrelevant.',
+    patterns: [words('mistakes were made', 'an? (?:error|mistake) (?:was|has been) made', 'it (?:was|has been) decided')],
   },
   {
     id: 'hedge-disclaimer', group: 'authority', lang: 'fr',

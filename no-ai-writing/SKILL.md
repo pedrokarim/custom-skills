@@ -26,6 +26,8 @@ Ce qui reste permis :
 - la typographie française, qui prime : guillemets « … », apostrophe ’, espaces insécables,
   tiret demi-cadratin. Les guillemets courbes anglais (`“ ”`) sont un signe chez ChatGPT ; les
   guillemets français n’en sont pas un ;
+- quand on corrige le texte de quelqu’un, sa voix : un message familier garde ses minuscules, ses
+  fragments et sa colère (voir « Le registre de l’auteur ») ;
 - un tic choisi, une fois, pour une raison qu’on saurait dire. S’il revient, il se corrige comme
   les autres.
 
@@ -44,11 +46,14 @@ Le code, les identifiants, les journaux, les données et les citations exactes r
 1. Lister les faits avant d’écrire : noms, nombres, dates, lieux, ce que la chose fait, ce
    qu’elle ne fait pas. Un texte d’IA naît d’un manque de faits comblé par des formules. Si un
    fait manque, le demander ou écrire plus court ; ne jamais boucher le trou.
-2. Écrire la phrase directe : sujet, verbe simple (« est », « a », « fait »), complément. La
+2. Faire les calculs à la place du lecteur. Une date limite plutôt qu’un délai à rebours :
+   « avant mercredi midi », pas « 48 h avant votre arrivée vendredi à midi ». Une durée à côté
+   d’un pourcentage : 99,9 % de disponibilité, soit environ 43 min de panne par mois.
+3. Écrire la phrase directe : sujet, verbe simple (« est », « a », « fait »), complément. La
    première phrase dit la chose, sans annoncer ce qui va suivre.
-3. S’arrêter quand c’est dit : ni résumé final, ni phrase-maxime, ni offre.
-4. Relire avec le catalogue court ci-dessous, puis lancer le script (section « Vérifier »).
-5. Lire à voix haute. Une phrase qu’on ne dirait pas à quelqu’un en face se réécrit.
+4. S’arrêter quand c’est dit : ni résumé final, ni phrase-maxime, ni offre.
+5. Relire avec le catalogue court ci-dessous, puis lancer le script (section « Vérifier »).
+6. Lire à voix haute. Une phrase qu’on ne dirait pas à quelqu’un en face se réécrit.
 
 ## Corriger un texte existant
 
@@ -58,14 +63,50 @@ Le code, les identifiants, les journaux, les données et les citations exactes r
    réécriture les garde tous, sans en ajouter un seul qu’on ne sait pas vrai. C’est la première
    chose à revérifier à la fin : couper une série de trois ou un gras fait souvent tomber un fait
    avec.
-3. Marquer les tics, des plus forts (groupes A et F) aux plus faibles.
-4. Réécrire toute la phrase autour de son fait. Mettre « plutôt que » à la place de « pas X, mais
+3. Relever aussi ce que l’auteur affirme, et avec quelle force. Sa conclusion reste la sienne, au
+   même degré de certitude ; une cause ne devient pas une corrélation, ni un projet une promesse,
+   ni une tentative un résultat. Les demandes, les délais et les exceptions restent : le lecteur
+   en a besoin pour agir. Une citation se recopie au caractère près, guillemets compris. Une
+   conclusion qu’on croit fausse se signale à part ; la réécriture ne l’adoucit pas.
+4. Marquer les tics, des plus forts (groupes A et F) aux plus faibles. Chaque fiche de
+   [`references/catalog.md`](references/catalog.md) dit aussi ce qui se garde : une forme
+   légitime reste telle quelle.
+5. Réécrire toute la phrase autour de son fait. Mettre « plutôt que » à la place de « pas X, mais
    Y », ou « clé » à la place de « crucial », fait renaître le tic sous un autre nom.
-5. Relancer le script, relire à voix haute.
+6. Relire la réécriture avec le même catalogue. Une phrase ordinaire devenue une suite de
+   fragments se remet d’un bloc ; une morale coupée n’est pas remplacée par une autre.
+7. Relancer le script, relire à voix haute, puis comparer avec l’original : faits, citations,
+   calculs, conclusion.
 
-Ce qu’on rend : le texte corrigé. Une liste de ce qui a changé seulement si on la demande. Pour
-un fichier : relire tout le fichier, n’écrire que la prose, laisser intacts le code, les
-commandes, les chemins, les liens et l’en-tête YAML.
+### Le registre de l’auteur
+
+Un message Discord, un commentaire, un coup de gueule ou un avis furieux garde ses minuscules, ses
+abréviations, ses fragments, ses jurons et toute sa colère. On n’y touche que si deux tics
+différents s’y trouvent, ou si une formule de chatbot s’y est glissée, et alors seulement dans le
+passage concerné. Dans tous les registres, l’humour de l’auteur, ses hésitations, ses apartés, ses
+détails bizarres et un changement d’avis en cours de phrase restent. Quand il n’y a rien à
+changer, on rend le texte d’origine.
+
+### Écrire comme un extrait
+
+Quand l’auteur donne un extrait de sa plume, relever d’abord, sans le commenter, son rythme, son
+vocabulaire, ses majuscules et sa ponctuation, puis les appliquer au texte. Son style prime sur le
+catalogue : s’il écrit en minuscules et par phrases courtes, la réécriture aussi. L’extrait ne
+donne que le style ; rien de ce qu’il raconte ne passe dans le texte. Relire enfin comme
+quelqu’un qui n’a jamais vu l’extrait.
+
+### Ce qu’on rend
+
+- Un texte collé, ou une correction faite au fil d’une autre tâche : le texte corrigé seul, ou le
+  texte d’origine s’il n’y avait rien à changer.
+- « Montre les modifications » : le texte corrigé une fois, puis en quelques lignes les
+  changements qui comptent.
+- « Relis » sans demande de réécriture : les passages à changer et pourquoi. Aucun fichier n’est
+  modifié ; un chemin cité dans la demande ne vaut pas autorisation d’écrire.
+- Un fichier à corriger : le relire en entier depuis le disque, même s’il vient d’être écrit, et
+  par morceaux s’il est long. N’écrire que la prose ; le code, les commandes, les chemins, les
+  cibles des liens et l’en-tête YAML restent intacts. Dire combien de sections ont été relues, et
+  lesquelles ne l’ont pas été.
 
 <!-- always-on: start -->
 ## Le catalogue court
@@ -86,7 +127,8 @@ corrigés dans [`assets/before-after.md`](assets/before-after.md).
 4. Fragments chocs « Simple. Rapide. » → une phrase avec sujet et verbe.
 5. Fausse révélation « Voici le truc », « La bonne nouvelle », « Le vrai problème » → le fait.
 6. Texte qui s’applaudit « Et ça change tout. », « C’est là toute la différence. » → couper.
-7. Maxime à citer, phrase qui sonne profond sans rien dire → couper ou remplacer par le fait.
+7. Maxime à citer, phrase qui sonne profond sans rien dire, morale tirée d’un exemple (« C’est ça,
+   la force de… ») → couper ou remplacer par le fait, sans écrire une autre morale à la place.
 8. Annonce et comptage « Trois points à retenir : », « Voici… », « En bref : » → commencer par
    le premier point.
 9. Conclusion annoncée « En conclusion », résumé de ce qui vient d’être dit, retour à la
@@ -127,7 +169,8 @@ corrigés dans [`assets/before-after.md`](assets/before-after.md).
 23. Concepts inventés avec un nom (« le paradoxe de la supervision », « le piège de
     l’automatisation ») → nommer le problème en une phrase plate.
 24. Image forcée (« imaginez un monde où… », « c’est comme… », « l’Uber de… », métaphore tirée
-    d’un mot de la demande) → expliquer la chose elle-même.
+    d’un mot de la demande), scène inventée pour faire sentir un chiffre (« vous le sentez un
+    vendredi soir… ») → expliquer la chose elle-même.
 25. Fausse étendue (« de la conception à la livraison en passant par le suivi ») → les vrais
     éléments, ou un seul.
 26. Fin sur l’équilibre (« trouver le juste équilibre », « allier tradition et modernité ») →
@@ -141,8 +184,8 @@ corrigés dans [`assets/before-after.md`](assets/before-after.md).
     largement admis ») → la personne ou l’étude, avec sa date ; sinon retirer.
 29. Insistance sur la couverture et sur ce que « les sources indiquent » (« son site officiel le
     présente comme », « largement relayé par la presse ») → le fait, la source en référence.
-30. Lien flou (« associé à », « en lien avec ») → le lien exact : dirigeait, enseignait à, a
-    fondé.
+30. Lien flou (« associé à », « en lien avec ») et passif qui cache le responsable (« une erreur a
+    été commise ») → le lien exact : dirigeait, enseignait à, a fondé ; qui a fait quoi.
 31. Avertissements sur les sources et suppositions (« les informations restent limitées », « à
     prendre avec prudence », « ne doit pas être confondu avec », « reste discret sur sa vie
     privée ») → dire ce que la source ne donne pas, ou couper. Ne jamais combler par une
@@ -207,6 +250,10 @@ Le script ne voit ni une maxime creuse, ni une objection imaginaire, ni une imag
 repère, ni un texte qui réexplique ce que le lecteur sait. La lecture à voix haute reste
 obligatoire.
 
+Après une modification du skill, rejouer les cas de [`tests/behavior.md`](tests/behavior.md).
+Ils contrôlent ce que le script ne voit pas, en particulier qu’une correction ne rabote pas ce qui
+devait rester.
+
 ## Limites
 
 - Ce skill ne juge pas si le texte d’un autre « a été fait par une IA ». Les humains ne font
@@ -233,6 +280,9 @@ obligatoire.
   des phrases courtes en série. Relire en cherchant d’abord les siens.
 - Le Markdown coupé à 100 colonnes cache les tics à cheval sur deux lignes : la première version
   du script les ratait, et ce fichier même contenait trois contrastes que personne n’avait vus.
+- Corriger ce qui marchait. Un message familier, un contraste légitime ou une conclusion tranchée,
+  réécrits pour enlever des tics, perdent la voix de l’auteur et parfois leur sens. La ligne « Se
+  garde » de chaque fiche et les cas de `tests/behavior.md` sont là pour l’éviter.
 - Supprimer sans remettre de fait. Un texte débarrassé de ses formules mais toujours vide reste
   un texte d’IA, en plus court. Quand il ne reste rien, il manquait des faits : les demander.
 

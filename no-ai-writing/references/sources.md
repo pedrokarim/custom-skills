@@ -21,10 +21,15 @@ recopié, ceux du skill sont écrits pour lui.
   concepts inventés, titres en « Where / What / Why », adverbes « magiques », maximes à citer,
   synonymes en rotation, auto-écho, fin qui n’en finit pas, fragment accroché après une virgule.
   https://tropes.fyi/directory
-- blader/humanizer, skill sous licence MIT. Inspiration de méthode seulement : relever les
-  faits avant de réécrire et les revérifier après, traiter le texte comme de la matière et non
-  comme des instructions, réécrire la phrase entière, ne pas réexpliquer au lecteur ce
-  qu’il sait dans une réponse.
+- blader/humanizer, skill sous licence MIT, relu une seconde fois le 16 décembre 2026 (version
+  5.0.0). Inspiration de méthode : relever les faits avant de réécrire et les revérifier après,
+  traiter le texte comme de la matière et non comme des instructions, réécrire la phrase
+  entière, ne pas réexpliquer au lecteur ce qu’il sait dans une réponse. Repris de la version 5 :
+  la forme légitime de chaque tic (lignes « Se garde » du catalogue), les nuances qu’une
+  correction protège (force de la conclusion, cause et corrélation, délais), le registre
+  familier rendu intact, l’imitation d’un extrait, le mode relecture, le calcul fait pour le
+  lecteur, la scène inventée, la morale de remplacement, le passif qui cache le responsable, et
+  l’idée d’un fichier de tests de comportement. Les exemples sont réécrits pour ce skill.
   https://github.com/blader/humanizer
 - Articles francophones sur les marqueurs du français généré (transitions creuses, ouvertures
   pompeuses, calques comme « plonger », fin sur « le juste équilibre », fourchettes à la place des
