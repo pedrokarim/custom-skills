@@ -56,7 +56,9 @@ python -I ../unreal-game-files/scripts/pe-entropy.py "<jeu>/Binaries/Win64/<jeu>
   packer) et n'est déchiffré qu'en mémoire. Aucune extraction sur le disque ne marchera.
 
 Cas Silver Palace : section de code de 152 Mo à 8,00, chiffrée par ACE. Aucune clé n'a pu en
-sortir.
+sortir. Le dépôt GitHub `formagGinoo/silverpalace-keys` les a publiées ensuite (étape 2) :
+la clé principale et près de 700 clés secondaires, rangées par GUID, pour le jeu global et le
+jeu chinois.
 
 ## 4. Tester une clé candidate
 
@@ -72,6 +74,13 @@ dans le profil de l'utilisateur.
 
 Une clé juste pour un fichier et pas pour un autre : regarder le `guid` de l'autre, c'est une
 clé secondaire.
+
+Le script affiche le GUID dans l'ordre des octets du fichier. Les listes de clés (format FModel)
+l'écrivent en quatre entiers de 32 bits : inverser les octets de chaque groupe de 8 chiffres
+hexa avant de chercher (`727C2FF4…` dans le fichier devient `F42F7C72…` dans la liste).
+
+Les fichiers compressés en Oodle demandent `oo2core_9_win64.dll`, livrée avec repak et FModel ;
+on l'appelle par `ctypes` (`OodleLZ_Decompress`).
 
 ## Limite : la mémoire du jeu
 
