@@ -124,6 +124,12 @@ décoder.
 - `export` à plat a déjà écrasé des fichiers homonymes : pour un vrai rangement, `exportlist`.
 - Un caractère invisible (U+200B) traîne dans certains noms de fichiers du jeu : le retirer du
   chemin de destination.
+- Un conteneur IoStore dont l'en-tête ne se lit pas (« ParserException: Invalid bool value », dans
+  `FIoContainerHeaderSoftPackageReferences`) bloque `export` pour tous ses fichiers, quelle que
+  soit la version du moteur. Les octets, eux, sortent par `dump` : `scripts/rawtex_dds.py` y
+  trouve l'en-tête des pixels, enveloppe la plus grande mip dans un DDS et la décode avec Pillow
+  (lancer `python` sans `-I` si Pillow est installé pour l'utilisateur). Vécu sur Silver Palace :
+  les 78 illustrations d'histoire (`ScenarioDynamic`, DXT1 en 2560 × 1440).
 - Les vidéos (`.usm` de CRI, Bink 2) ne passent ni par l'outil ni par ffmpeg.
 - Un jeu à téléchargement progressif n'a sur le disque que ce que le joueur a déjà ouvert : une
   nouvelle sortie se récupère après l'avoir lancée en jeu.
