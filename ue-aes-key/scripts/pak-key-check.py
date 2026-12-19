@@ -67,11 +67,11 @@ def check_key(path: str, info: dict, key: bytes) -> bool:
 
     with open(path, "rb") as f:
         f.seek(info["index_offset"])
-        block = f.read(64)
+        block = f.read(256)  # un point de montage peut dépasser 60 caractères
     decryptor = Cipher(algorithms.AES(key), modes.ECB()).decryptor()
     plain = decryptor.update(block) + decryptor.finalize()
     length = struct.unpack_from("<i", plain, 0)[0]
-    if 0 < length <= 60:
+    if 0 < length <= 250:
         mount = plain[4:4 + length - 1]
         ok = mount.startswith(b"../") or mount.startswith(b"/")
     elif -30 <= length < 0:  # chaîne UTF-16
