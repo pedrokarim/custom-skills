@@ -1,18 +1,16 @@
-# <Objet> : tendances au <JJ/MM/AAAA>
+# <Le verdict en une ligne, comme un titre d’article>
+
+<!-- Une phrase avant chaque graphique dit ce qu’il faut y voir. Retirer les marqueurs inutiles. -->
 
 <Verdict en deux ou trois phrases, chiffres compris : ce qui baisse ou monte, de combien, et laquelle des quatre questions l'explique. Exemple : « Le volume perd 25 % en une semaine. Les actifs restent (38 contre 41), chacun joue moins, et il n'arrive plus personne depuis deux semaines. Rien côté serveurs n'explique la baisse. »>
 
-## Chiffres clés
+<!-- chart:kpis -->
 
-| | Semaine du <avant-dernière> | Semaine du <dernière complète> | Écart |
-|---|---|---|---|
-| <Action cœur> | | | |
-| Actifs | | | |
-| <Action cœur> par actif (médiane) | | | |
-| Nouveaux | | | |
-| <Action secondaire> | | | |
+## Le volume
 
-<Actifs des 7 derniers jours sur le total des personnes venues au moins une fois.>
+<!-- chart:core-weekly -->
+
+<!-- chart:daily -->
 
 ## Semaine par semaine
 
@@ -20,21 +18,33 @@
 
 ## Acquisition
 
+<!-- chart:actives-split -->
+
 <Nouveaux par semaine depuis le lancement, canaux (sources de l'analytics, connexions, parrainage, autres canaux du produit), pics de visites sans conversion.>
 
 ## Rétention
+
+<!-- chart:cohorts -->
 
 <Plus grosse cohorte semaine après semaine, cohortes suivantes, revenants par semaine.>
 
 ## Intensité
 
+<!-- chart:median -->
+
+<!-- chart:kinds:<action>,<action>,<action> -->
+
 <Médiane par actif, part des 5 premiers, gestes d'objectif comparés à l'action cœur.>
 
 ## Contenu et sorties
 
+<!-- chart:series:<contenu-par-semaine> -->
+
 <Nouveautés par semaine, contenu ajouté, ce qui tire l'activité ces 7 derniers jours.>
 
 ## Trafic
+
+<!-- chart:group:<analytics>,<cloudflare-zone>,<cloudflare-hote> -->
 
 <Ce que dit l'analytics, ce que dit Cloudflare, et pourquoi ils diffèrent (robots, sous-domaines, navigation côté client).>
 

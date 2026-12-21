@@ -8,6 +8,8 @@
 // --core   : l'action qui définit « jouer » (ouvrir un booster, écouter un titre, poster…).
 //            Un utilisateur est « actif » une semaine s'il l'a faite au moins une fois.
 // --label  : nom lisible de cette action dans le rapport (« boosters ouverts »).
+// --kind-labels : noms lisibles des autres types, « market_sale=Ventes,trade=Échanges ».
+// --since : ignorer ce qui précède (essais avant le lancement), date ISO.
 // --tz-offset : décalage en minutes ajouté aux dates avant de les ranger (60 = Paris en hiver).
 //
 // Écrit <out>/metrics.json et <out>/tables.md. Aucune dépendance.
@@ -22,6 +24,9 @@ const option = (name, fallback) => {
 const input = args.find((a, i) => !a.startsWith("--") && !args[i - 1]?.startsWith("--"));
 const core = option("core");
 const coreLabel = option("label", core);
+const kindLabels = Object.fromEntries(
+  (option("kind-labels", "") || "").split(",").filter(Boolean).map((pair) => pair.split("=").map((x) => x.trim())),
+);
 const out = option("out", ".");
 const tzOffset = Number(option("tz-offset", "0")) * 60_000;
 if (!input || !core) {
@@ -32,13 +37,14 @@ if (!input || !core) {
 const DAY = 86_400_000;
 const WEEK = 7 * DAY;
 const now = new Date(option("now", new Date().toISOString())).getTime() + tzOffset;
+const since = option("since") ? new Date(option("since")).getTime() : -Infinity;
 
 const rows = [];
 for (const line of readFileSync(input, "utf8").split("\n")) {
   if (!line.trim()) continue;
   const r = JSON.parse(line);
   const t = new Date(r.t).getTime() + tzOffset;
-  if (Number.isNaN(t) || t > now) continue;
+  if (Number.isNaN(t) || t > now || t < since) continue;
   rows.push({ u: String(r.u), t, k: String(r.k), n: Number(r.n ?? 1) });
 }
 if (!rows.some((r) => r.k === core)) {
@@ -172,6 +178,7 @@ const metrics = {
   generatedAt: new Date().toISOString(),
   core,
   coreLabel,
+  kindLabels,
   now: iso(now),
   totals: { everActive: firstCore.size, activeLast7: last7.size, activeLast7Share: firstCore.size ? Math.round((last7.size / firstCore.size) * 100) : 0 },
   weekly,
@@ -185,7 +192,7 @@ writeFileSync(join(out, "metrics.json"), JSON.stringify(metrics, null, 2));
 // Tableaux prêts à coller dans le rapport.
 const otherKinds = kinds.filter((k) => k !== core);
 const lines = [];
-lines.push(`| Semaine du | ${coreLabel} | Actifs | Nouveaux | Revenus | Médiane / actif | Part des 5 premiers | ${otherKinds.join(" | ")} |`);
+lines.push(`| Semaine du | ${coreLabel} | Actifs | Nouveaux | Revenus | Médiane / actif | Part des 5 premiers | ${otherKinds.map((k) => kindLabels[k] ?? k).join(" | ")} |`);
 lines.push(`|---|---|---|---|---|---|---|${otherKinds.map(() => "---|").join("")}`);
 for (const w of weekly) {
   const label = w.partial ? `${w.week} (${w.days} j)` : w.week;

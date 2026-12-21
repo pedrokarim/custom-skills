@@ -60,8 +60,8 @@ Le lancer là où l'environnement est déjà chargé (conteneur de l'API), puis 
 script** du conteneur.
 
 - Lecture seule, toujours : aucun `update`, aucun `delete`, aucune migration.
-- Hacher les identifiants avec un sel aléatoire : l'analyse n'en a pas besoin, et l'export ne
-  doit pas permettre de retrouver qui que ce soit.
+- Hacher les identifiants avec un sel aléatoire : l'analyse n'en a pas besoin, et personne ne
+  doit pouvoir être retrouvé à partir de l'export.
 - Vérifier ce que vaut une ligne : une ouverture de « 10 + 1 » peut être une ligne ou onze.
 - Vérifier qu'une colonne est remplie avant de s'en servir : une date de création de compte
   vide partout donne « 0 inscription » sans erreur.
@@ -71,7 +71,8 @@ script** du conteneur.
 ### 2. Les tendances
 
 ```sh
-node scripts/analyze.mjs raw/activity.jsonl --core <type> --label "<nom lisible>" --out <dossier> --tz-offset 60
+node scripts/analyze.mjs raw/activity.jsonl --core <type> --label "<nom lisible>" \
+  --kind-labels "market_sale=Ventes,trade=Échanges" --since <date du lancement> --out <dossier> --tz-offset 60
 ```
 
 Il écrit `metrics.json` (semaines, cohortes, 42 derniers jours, signaux) et `tables.md`
@@ -80,6 +81,8 @@ du volume, lassitude (actifs stables, médiane en baisse), acquisition à l'arr�
 sur les 5 plus gros utilisateurs, rétention de la plus grosse cohorte.
 
 La dernière semaine est presque toujours partielle : ne jamais la comparer à une semaine pleine.
+`--since` écarte les essais d’avant le lancement, qui faussent la première semaine et créent une
+fausse cohorte.
 
 ### 3. L'analytics produit
 
@@ -145,10 +148,40 @@ limites, les sources.
 node scripts/render.mjs <dossier>
 ```
 
-Une série d'une autre source se dépose dans `series/NN-nom.json` :
-`{"label": "…", "unit": "…", "note": "…", "points": [["2026-12-01", 123], …]}` (troisième valeur
-`true` pour un point partiel). Mesurer la page à 390 et 1440 px (aucun débordement hors des
-tableaux et graphiques, qui défilent dans leur cadre), puis l'ouvrir : `start <dossier>/index.html`.
+La page est le rapport lui-même, avec ses graphiques posés dans le texte, là où ils servent. Une
+ligne `<!-- chart:<id> -->` dans `report.md` en place un :
+
+| Marqueur | Graphique | Pour montrer |
+|---|---|---|
+| `kpis` | quatre chiffres de la semaine, écart et courbe | le verdict, juste sous le chapeau |
+| `core-weekly` | colonnes, dernière semaine en couleur, pic chiffré | le volume |
+| `daily` | barres par jour et moyenne sur 7 jours | quand la pente a commencé |
+| `actives-split` | colonnes empilées habitués et nouveaux | l’acquisition |
+| `cohorts` | carte de chaleur des cohortes | la rétention |
+| `median` | courbe de la médiane par actif | l’intensité |
+| `kinds:a,b,c` | petits multiples des actions secondaires choisies | le marché, les échanges… |
+| `series:<nom>` | une série de `series/` | une autre source |
+| `group:<a>,<b>,<c>` | plusieurs séries côte à côte | les sources à comparer sans double axe |
+
+Une série d’une autre source se dépose dans `series/<nom>.json` :
+`{"type": "column" | "line" | "ranked", "label", "unit", "note", "points": [["2026-12-01", 123], …]}`
+(troisième valeur `true` pour un point partiel ; pour `ranked`, `[["Nom", valeur], …]`).
+
+Choisir la forme selon ce que le graphique doit faire lire (skill `dataviz`) : une évolution en
+courbe, un volume par période en colonnes, une part de l’ensemble en colonnes empilées, un
+classement en barres horizontales triées, deux mesures d’échelles différentes en petits
+multiples (jamais deux axes). Le titre d’un graphique nomme la mesure ; la phrase qui le précède
+dit ce qu’il faut y voir.
+
+Avant de montrer la page :
+
+1. la regarder, dans les deux thèmes, à 1440 et 390 px : aucun débordement hors des tableaux et
+   graphiques (qui défilent dans leur cadre), aucun nom coupé sans infobulle, des petits
+   multiples alignés et en lignes pleines, aucune date d’axe qui en chevauche une autre ;
+2. passer `slop-scan.js` du skill `no-ai-slop` (copié dans `<dossier>/scripts/`) : zéro entrée,
+   contraste compris, dans les deux thèmes ;
+3. survoler un graphique de chaque type : l’infobulle doit répondre ;
+4. l’ouvrir pour l’utilisateur : `start <dossier>/index.html`.
 
 ### 10. Ranger
 
@@ -170,3 +203,7 @@ action cœur, mêmes semaines.
   `<dossier>/scripts/`.
 - Tirer une conclusion de rétention d'une cohorte d'une seule personne : regarder la plus grosse.
 - Conclure « personne ne s'inscrit » sur une colonne de date vide en base.
+- Livrer une page faite d’histogrammes identiques empilés à la fin du rapport : refusée comme
+  « moche ». Chaque graphique a sa forme, sa place dans le texte et une phrase qui le lit.
+- Garder un compte d’essai d’avant le lancement : première semaine à 11 paquets, cohorte d’une
+  personne à 100 %. `--since` les écarte.
