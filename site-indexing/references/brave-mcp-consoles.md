@@ -22,6 +22,10 @@ prendre un `take_snapshot` et chercher l'élément par son libellé.
   `setTimeout`) : sinon l'outil attend en plus une stabilité qui ne vient jamais sur ces
   applications.
 - Refermer l'onglet à la fin. Ne jamais toucher aux autres onglets de l'utilisateur.
+- Une console qui renvoie vers sa page d'accueil ou de connexion (Bing envoie sur `/about`) veut
+  dire que la session a expiré : le dire à l'utilisateur et **laisser l'onglet ouvert** jusqu'à
+  ce qu'il réponde. Il est souvent déjà en train de s'y connecter : refermer cet onglet a coupé
+  sa connexion deux fois.
 
 ## Search Console
 
